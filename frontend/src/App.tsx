@@ -1,12 +1,20 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
+  const [resp, setResp] = useState("None");
+  console.log("Response: " + resp)
+  
+  useEffect(() => {
+    async function hello() {
+      const test = await fetch("/api/hello");
+      setResp(await test.text());
+    };
+    hello();
+  }, []);
   return (
     <>
       <section id="center">
@@ -24,9 +32,8 @@ function App() {
         <button
           type="button"
           className="counter"
-          onClick={() => setCount((count) => count + 1)}
         >
-          Count is {count}
+          Response from server: {resp}
         </button>
       </section>
 

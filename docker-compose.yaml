@@ -1,0 +1,25 @@
+services: 
+  backend:
+    build:
+      context: ./express
+    working_dir: /app
+    networks:
+      - portfolio-network
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./express:/app
+      - /app/node_modules
+  frontend:
+    build:
+      context: ./frontend
+    working_dir: /app
+    networks:
+      - portfolio-network
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+networks:
+  portfolio-network:
